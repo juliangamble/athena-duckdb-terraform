@@ -1,0 +1,11 @@
+*.tfstate*
+.terraform/
+*.tfvars
+!example.tfvars
+*.tfplan
+__pycache__/
+.DS_Store
+# Raw results hold query IDs. Publish the summary only.
+results/*
+!results/.gitkeep
+!results/summary.csv

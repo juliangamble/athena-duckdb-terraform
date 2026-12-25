@@ -1,0 +1,71 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AthenaTestWorkgroups",
+      "Effect": "Allow",
+      "Action": "athena:*",
+      "Resource": "arn:aws:athena:us-east-1:*:workgroup/athena-engine-test-*"
+    },
+    {
+      "Sid": "AthenaLists",
+      "Effect": "Allow",
+      "Action": ["athena:ListWorkGroups", "athena:ListEngineVersions", "athena:GetDataCatalog"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GlueTestDatabase",
+      "Effect": "Allow",
+      "Action": "glue:*",
+      "Resource": [
+        "arn:aws:glue:us-east-1:*:catalog",
+        "arn:aws:glue:us-east-1:*:database/athena_engine_test",
+        "arn:aws:glue:us-east-1:*:table/athena_engine_test/*",
+        "arn:aws:glue:us-east-1:*:userDefinedFunction/athena_engine_test/*"
+      ]
+    },
+    {
+      "Sid": "GlueLists",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetDatabases"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "TestBucket",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": ["arn:aws:s3:::athena-engine-test-*", "arn:aws:s3:::athena-engine-test-*/*"]
+    },
+    {
+      "Sid": "BucketList",
+      "Effect": "Allow",
+      "Action": "s3:ListAllMyBuckets",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PublicTestData",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": ["arn:aws:s3:::redshift-downloads", "arn:aws:s3:::redshift-downloads/TPC-H/*"]
+    },
+    {
+      "Sid": "Budgets",
+      "Effect": "Allow",
+      "Action": "budgets:ViewBudget",
+      "Resource": "*"
+    },
+    {
+      "Sid": "TestBudget",
+      "Effect": "Allow",
+      "Action": ["budgets:ModifyBudget", "budgets:ListTagsForResource", "budgets:TagResource", "budgets:UntagResource"],
+      "Resource": "arn:aws:budgets::*:budget/athena-engine-test"
+    },
+    {
+      "Sid": "AthenaServiceRole",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::*:role/aws-service-role/ops.athena.amazonaws.com/AWSServiceRoleForAmazonAthena",
+      "Condition": {"StringEquals": {"iam:AWSServiceName": "ops.athena.amazonaws.com"}}
+    }
+  ]
+}
