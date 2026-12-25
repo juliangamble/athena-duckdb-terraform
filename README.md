@@ -4,7 +4,7 @@ Sets up two Amazon Athena workgroups, one on the new DuckDB engine and one on en
 
 > **This costs money.** The scripts aim to stop before US$15, but that's an estimate, not a guarantee. The budget alerts only send email, and can be hours late.
 
-> **DuckDB on Athena is in preview.** Loaded and tested on 2026-12-25. The tear-down hasn't been tested yet.
+> **DuckDB on Athena is in preview.** Set up, tested and torn down on 2026-12-25.
 
 ## Results
 
@@ -75,6 +75,8 @@ python3 scripts/bench.py report      # real DPU costs can arrive a few minutes l
 terraform -chdir=terraform destroy
 python3 scripts/check_teardown.py
 ```
+
+This took 9 seconds in our run, and also deletes the data and tables that the scripts made. **It deletes Athena's query history too**, so run `bench.py report` first if you want the final costs. If you made an IAM user for this, delete it by hand.
 
 ## Good to know
 
