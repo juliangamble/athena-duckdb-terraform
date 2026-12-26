@@ -21,7 +21,7 @@ Run on 2026-12-25 in `us-east-1`: 6 queries, 3 setups, 3 runs each. All 54 runs 
 
 - DuckDB with a maximum of 4 DPUs was the cheapest every time, but version 3 was faster on Q1 and Q6.
 - Leaving the maximum off mostly cost more without being faster. Q5 used 68 DPUs.
-- Loading and testing cost about $1.05 in total.
+- Loading and testing cost US$1.02 in total.
 
 **What this doesn't show**
 
@@ -53,6 +53,9 @@ The fastest and slowest times are in [`results/summary.csv`](results/summary.csv
 ## Run it
 
 ```bash
+git clone https://github.com/juliangamble/athena-duckdb-terraform.git
+cd athena-duckdb-terraform
+
 export AWS_PROFILE=your-profile
 cd terraform
 cp example.tfvars terraform.tfvars   # then put your email address in it
